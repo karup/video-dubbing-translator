@@ -1397,7 +1397,9 @@ def main():
     )
     if not segments:
         raise SystemExit(
-            "Transcription produced no usable speech segments inside the video duration."
+            "Subtitle cues produced no usable speech segments inside the video duration."
+            if subtitle_cues is not None
+            else "Transcription produced no usable speech segments inside the video duration."
         )
 
     diarization_started = time.perf_counter()
